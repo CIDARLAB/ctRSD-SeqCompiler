@@ -196,52 +196,52 @@ $('#seqcompiler-tooltip').click(() => {
     // Name Div
     let nameDiv = document.createElement('div');
     let nameInput = document.createElement('input');
-    makeDiv(nameDiv, nameInput, 'Name: ');
+    makeDiv(nameDiv, nameInput, 'Name: ', 'String, Required, Name of species sequence will be compiled for. Input (I) -> I{domain} / IN{domain} / INP{domain} / INPUT{domain}, Output (O) -> O{domainI,domainO} / OUT{domainI,domainO} / OUTPUT{domain}, Gate (G) -> G{domainI,domainO} / GATE{domainI,domainO}, AND Gate (AG) -> AG{domainI1.domainI2,domainO} / G{domainI1.domainI2,domainO} / GATE{domainI1.domainI2,domainO}, Fuel (F) -> F{domain}, Threshold gate (TG) -> TG{domain} / T{domains} / TH{domain}, Comparator Gate (CG) -> CG{domainI1,domainI2}');
 
     // Rz Div
     let RzDiv = document.createElement('div');
     let RzInput = document.createElement('input');
     RzInput.setAttribute("value", "Ro");
-    makeDiv(RzDiv, RzInput, 'Rz: ');
+    makeDiv(RzDiv, RzInput, 'Rz: ', 'String, default = "Ro", Ribozyme sequence. Denoting an "x" before the ribozyme sequence name (for example: "xRo") will use an inactive ribozyme mutant.');
 
     // L Div
     let LDiv = document.createElement('div');
     let LInput = document.createElement('input');
     LInput.setAttribute("value", "L");
-    makeDiv(LDiv, LInput, 'L: ');
+    makeDiv(LDiv, LInput, 'L: ', 'String, default = "L", Linker sequence adjacent to the 5` end of the ribozyme.');
 
     // term Div
     let termDiv = document.createElement('div');
     let termInput = document.createElement('input');
     termInput.setAttribute("value", "T7t");
-    makeDiv(termDiv, termInput, 'term: ');
+    makeDiv(termDiv, termInput, 'term: ', 'String, default = "T7t", Terminator sequence.');
 
     // hp5 Div
     let hp5Div = document.createElement('div');
     let hp5Input = document.createElement('input');
     hp5Input.setAttribute("value", "5hp");
-    makeDiv(hp5Div, hp5Input, 'hp5: ');
+    makeDiv(hp5Div, hp5Input, 'hp5: ', 'String, default = "5hp", The sequence of the 5` hairpin on input and output strands.');
 
     // prom Div
     let promDiv = document.createElement('div');
     let promInput = document.createElement('input');
     promInput.setAttribute("value", "T7p");
-    makeDiv(promDiv, promInput, 'prom: ');
+    makeDiv(promDiv, promInput, 'prom: ', 'String, default = "T7p", Promoter sequence.');
 
     // eI Div
     let eIDiv = document.createElement('div');
     let eIInput = document.createElement('input');
-    makeDiv(eIDiv, eIInput, 'eI: ');
+    makeDiv(eIDiv, eIInput, 'eI: ', 'String, optional, An extended sequence at the 5` end of output domains on gates, AND gates, outputs, inputs, and fuels. "e" must be specified in the output domain of the name of the species for this input to be valid, i.e., G{u1e,_} or AG{u3e.u1e,_} or O{5e,_}. eI will be the same for both input domains of an AG.');
 
     // eO Div
     let eODiv = document.createElement('div');
     let eOInput = document.createElement('input');
-    makeDiv(eODiv, eOInput, 'eO: ');
+    makeDiv(eODiv, eOInput, 'eO: ', 'String, optional, An extended sequence at the 5` end of input domains on gates, AND gates, and outputs. "e" must be specified in the input domain of the name of the species for this input to be valid, i.e., G{_,v1e} or AG{_,w2e} or O{_,v3e} or I{u1e} or F{w5e}. Note that eO is used to specify "e" domains on inputs.');
 
     // s Div
     let sDiv = document.createElement('div');
     let sInput = document.createElement('input');
-    makeDiv(sDiv, sInput, 's: ');
+    makeDiv(sDiv, sInput, 's: ', 'String, optional, Spacer sequence between the ribozyme and the input toehold of a gate. Cannot be specified for the second input toehold of an AG. "s4" is the default spacer domain for TG. When specified for inputs or outputs the complement of the "s" domain will be appended downstream of the toehold to serve as an extended toehold for hybridization to the "s" domain of a gate.');
 
     // invert Div
     let invertDiv = document.createElement('div');
@@ -251,19 +251,19 @@ $('#seqcompiler-tooltip').click(() => {
     invertInput.setAttribute("value", "0");
     invertInput.setAttribute("min", "0");
     invertInput.setAttribute("max", "1");
-    makeDiv(invertDiv, invertInput, 'invert: ');
+    makeDiv(invertDiv, invertInput, 'invert: ', 'Boolean, default = 0, Inverted transcription order - change to 1. This will start transcription at the 5` end of the input toehold of a gate. Not a valid input for CGs.');
 
     // invL Div
     let invLDiv = document.createElement('div');
     let invLInput = document.createElement('input');
     invLInput.setAttribute("value", "A");
-    makeDiv(invLDiv, invLInput, 'invL: ');
+    makeDiv(invLDiv, invLInput, 'invL: ', 'String, default = "A", For inverted gates only, a linker sequence between the ribozyme domain of the gate and the output domain. Defined as a direct sequence so the default is an "A" base. Any sequence can be directly specified as an input.');
 
     // agL Div
     let agLDiv = document.createElement('div');
     let agLInput = document.createElement('input');
     agLInput.setAttribute("value", "TA");
-    makeDiv(agLDiv, agLInput, 'agL: ');
+    makeDiv(agLDiv, agLInput, 'agL: ', 'String, default = "TA", For AND gates only, a linker sequence between the two input domains of an AND gate. Defined as a direct sequence so an "A" is a base. Any sequence can be directly specified as an input.');
 
     // AGiloop Div
     let AGiloopDiv = document.createElement('div');
@@ -271,7 +271,9 @@ $('#seqcompiler-tooltip').click(() => {
     AGiloopInput.setAttribute("type", "number");
     AGiloopInput.setAttribute("step", "1");
     AGiloopInput.setAttribute("value", "5");
-    makeDiv(AGiloopDiv, AGiloopInput, 'AGiloop: ');
+    AGiloopInput.setAttribute("min", "5");
+    AGiloopInput.setAttribute("max", "6");
+    makeDiv(AGiloopDiv, AGiloopInput, 'AGiloop: ', 'Integer, default = 5, For AND gates only, the number of bases in the internal loop toehold for the second input on an AND gate. This can be 5 bases (default) or 6 bases.');
 
     // otype Div
     let otypeDiv = document.createElement('div');
@@ -279,7 +281,9 @@ $('#seqcompiler-tooltip').click(() => {
     otypeInput.setAttribute("type", "number");
     otypeInput.setAttribute("step", "1");
     otypeInput.setAttribute("value", "1");
-    makeDiv(otypeDiv, otypeInput, 'otype: ');
+    otypeInput.setAttribute("min", "0");
+    otypeInput.setAttribute("max", "1");
+    makeDiv(otypeDiv, otypeInput, 'otype: ', 'Boolean, default = 1, Specifying the type of output strand to encode. 1 (default) refers to an output that has a ribozyme sequence at the 3` end to mimic the cleaved output of a ctRSD reaction. 0 refers to an output sequence that ends in a terminator and does not use a ribozyme.');
 
     // rna Div
     let rnaDiv = document.createElement('div');
@@ -289,17 +293,17 @@ $('#seqcompiler-tooltip').click(() => {
     rnaInput.setAttribute("value", "0");
     rnaInput.setAttribute("min", "0");
     rnaInput.setAttribute("max", "1");
-    makeDiv(rnaDiv, rnaInput, 'rna: ');
+    makeDiv(rnaDiv, rnaInput, 'rna: ', 'Boolean, default = 0, Set rna = 1 to have the output sequence be the RNA encoded by the DNA template rather than the DNA template sequence. For RNA sequences with a ribozyme a "|" will denote the cleavage site. xRz sequences (inactive ribozyme mutants) will not indicate the cleavage site.');
 
     // us Div
     let usDiv = document.createElement('div');
     let usInput = document.createElement('input');
-    makeDiv(usDiv, usInput, 'us (comma-separated): ');
+    makeDiv(usDiv, usInput, 'us (comma-separated): ', 'List of String, optional, List of upstream sequences to append to the DNA template. Sequences will be appended 5` to 3` upstream of the promoter in the order they are specified in the list.');
 
     // ds Div
     let dsDiv = document.createElement('div');
     let dsInput = document.createElement('input');
-    makeDiv(dsDiv, dsInput, 'ds (comma-separated): ');
+    makeDiv(dsDiv, dsInput, 'ds (comma-separated): ', 'List of String, optional, List of downstream sequences to append to the DNA template. Sequences will be appended 5` to 3` downstream of the terminator in the order they are specified in the list. The option "exc" can be used in conjtion with temp_length below to create sequences of a specific length.');
 
     // temp_len Div
     let temp_lenDiv = document.createElement('div');
@@ -307,17 +311,17 @@ $('#seqcompiler-tooltip').click(() => {
     temp_lenInput.setAttribute("type", "number");
     temp_lenInput.setAttribute("step", "1");
     temp_lenInput.setAttribute("value", "0");
-    makeDiv(temp_lenDiv, temp_lenInput, 'temp_len: ');
+    makeDiv(temp_lenDiv, temp_lenInput, 'temp_len: ', 'Integer, default = 0, Specifying the total length of the DNA template. Typically, this can be used to get a template that is 125 bases or 300 bases for ordering as a gBlock or eBlock, respectively. This input should be used in conjunction with us and/or ds to specify which upstream and downstream sequences should be used to meet the length requirement. The option "exc" in ds has a long sequence of bases for appending.');
 
     // cp Div
     let cpDiv = document.createElement('div'); 
     let cpInput = document.createElement('input');
-    makeDiv(cpDiv, cpInput, 'cp: ');
+    makeDiv(cpDiv, cpInput, 'cp: ', 'String, optional, A spacer sequence between the rbs and start codon on a toehold exchange riboregulator. This domain sequence does not include the start codon. The "c" clamp domain below is complementary to "cp" when defined.');
 
     // n Div
     let nDiv = document.createElement('div');
     let nInput = document.createElement('input');
-    makeDiv(nDiv, nInput, 'n: ');
+    makeDiv(nDiv, nInput, 'n: ', 'String, optional, N-terminal linker sequence used to avoid secondary structure across ribosome footprint on a toehold exchange riboregulator. Appended after the "cp" domain and typically includes the start codon for translation. So "n" domain will be translated and should be in frame with CDS.');
 
     // c Div
     let cDiv = document.createElement('div');
@@ -326,22 +330,22 @@ $('#seqcompiler-tooltip').click(() => {
     cInput.setAttribute("step", "1");
     cInput.setAttribute("value", "0");
     cInput.setAttribute("min", "0");
-    makeDiv(cDiv, cInput, 'c: ');
+    makeDiv(cDiv, cInput, 'c: ', 'Integer, default = 0, A clamp domain to bury the rbs of a toehold exchange riboregulator. Specify as the number of bases desired for a clamp. This domain sequence is defined as complementary to "cp" so it requires a "cp" domain to be specified. The input length of "c" cannot exceed the length of the specified "cp" domain.');
 
     // d Div
     let dDiv = document.createElement('div');
     let dInput = document.createElement('input');
-    makeDiv(dDiv, dInput, 'd: ');
+    makeDiv(dDiv, dInput, 'd: ', 'String, optional, A distal domain sequence at the 5` end of output domains on inputs, outputs, and gates that influences translation strength of a toehold exchange riboregulator. "d" must be specified in the output domain of the name of the species for this input to be valid, i.e., I{u1d} or O{5,u1d} or G{u1,v3d}.');
 
     // CDS Div
     let CDSDiv = document.createElement('div');
     let CDSInput = document.createElement('input');
-    makeDiv(CDSDiv, CDSInput, 'CDS: ');
+    makeDiv(CDSDiv, CDSInput, 'CDS: ', 'String, optional, A protein coding sequence for a toehold exchange riboregulator. This should include a stop codon. A start codon should be incuded if an "n" domain is not being used.');
 
     // rflap Div
     let rflapDiv = document.createElement('div');
     let rflapInput = document.createElement('input');
-    makeDiv(rflapDiv, rflapInput, 'rflap: ');
+    makeDiv(rflapDiv, rflapInput, 'rflap: ', 'String, optional, A fluorescent RNA aptamer sequence that will be appended directly upstream of the terminator sequence when included.');
 
     const exampleButton = document.createElement("button");
     exampleButton.type = "button";
